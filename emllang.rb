@@ -2,6 +2,10 @@
 
 prog = []
 File.open(ARGV[0]).each_line do |line|
+  line.sub!(/#.*/, '')
+  line.strip!
+  next if line.empty?
+
   toks = line.split
   if toks.size != 2
     raise "Invalid number of inputs"
@@ -35,7 +39,7 @@ while true
   if b >= 0
     mem[ip] = Math.exp(a) - Math.log(b)
     if ARGV[1] == "-d"
-      STDERR.puts "eml(#{a}, #{b}) => #{mem[ip]}"
+      STDERR.puts "ip=#{ip} eml(#{a}, #{b}) => #{mem[ip]}"
     end
   end
 
