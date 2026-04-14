@@ -1,13 +1,5 @@
 #!/usr/bin/env ruby
 
-def eml(a, b)
-  if b < 0
-    STDIN.getc.ord
-  else
-    Math.exp(a) - (b >= 0 ? Math.log(b) : STDIN.getc.ord)
-  end
-end
-
 prog = []
 File.open(ARGV[0]).each_line do |line|
   toks = line.split
@@ -32,19 +24,24 @@ while true
   a = mem[a]
   b = mem[b]
 
-  mem[ip] = eml(a, b)
+  if b < 0
+    if !b.finite?
+      b = STDIN.getc.ord
+    elsif b >= -256
+      putc b
+    end
+  end
 
-  STDERR.puts "eml(#{a}, #{b}) => #{mem[ip]}"
+  if b >= 0
+    mem[ip] = Math.exp(a) - Math.log(b)
+    if ARGV[1] == "-d"
+      STDERR.puts "eml(#{a}, #{b}) => #{mem[ip]}"
+    end
+  end
 
   if mem[ip].nan?
     break
   end
 
   ip = (ip + 1) % prog.size
-end
-
-mem.each do |v|
-  break if v.nan?
-  raise "Invalid output char #{v}" if v < 0 || v > 255
-  putc v
 end
