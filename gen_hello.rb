@@ -91,11 +91,19 @@ o_h = emit([l_72, e256_633])
 l_108 = m[4.6833277863428036][3]
 emit(l_108)
 
-# TODO: e
+k_263 = m[263.1928084149101][3]
+emit(k_263)
+e_263 = [k_263, 1]
+emit(e_263)
+
+l_101 = l_108
+o_e = emit([l_101, e_263])
 
 o_l = emit([l_108, e256_633])
 
-# TODO: o
+l_111 = m[4.764440201242562][3]
+emit(l_111)
+o_o = emit([l_111, e_263])
 
 l_44 = m[3.7842949574445384][3]
 
@@ -105,12 +113,21 @@ l_32 = m[3.463603562386439][3]
 
 o_space = emit([l_32, e256_633])
 
-# TODO: w
-# TODO: o
+k_258 = m[258.14906497796164][3]
+emit(k_258)
+e_258 = [k_258, 1]
+emit(e_258)
 
-# TODO: r
+l_119 = m[4.797013506669729][3]
+emit(l_119)
+o_w = emit([l_119, e_258])
+o_o2 = emit([l_111, e_263])
 
-# TODO: d
+o_r = emit([l_119, e_263])
+
+l_100 = m[4.669073689416184][3]
+emit(l_100)
+o_d = emit([l_100, e_263])
 
 l_33 = m[3.4976948922045583][3]
 o_ex = emit([l_33, e256_633])
@@ -121,10 +138,17 @@ o_ret = emit([l_10, e256_633])
 inf = [e256_633, 1]
 
 output(o_h)
+output(o_e)
 output(o_l)
 output(o_l)
+output(o_o)
 output(o_comma)
 output(o_space)
+output(o_w)
+output(o_o2)
+output(o_r)
+output(o_l)
+output(o_d)
 output(o_ex)
 output(o_ret)
 
