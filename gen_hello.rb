@@ -58,8 +58,8 @@ def emit(r)
       b = emit(r[1])
       idx = $lines.size
 
-      a = idx if !a
-      b = idx if !b
+      a = '$' if !a
+      b = '$' if !b
 
       $expr_to_idx[r] = idx
       $lines << "#{a} #{b}"
@@ -156,7 +156,7 @@ emit([inf, inf])
 
 File.open("hello.eml", "w") do |of|
   $lines.each do |line|
-    of.puts line
+    of.puts line.gsub('$'){$lines.size - 1}
   end
 end
 
