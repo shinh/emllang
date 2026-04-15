@@ -116,9 +116,13 @@ emit_eml(0, ch_256)
 
 #emit([neg_inf, e256_633])
 
-emit([inf, inf])
+# emit([inf, inf])
 
-#emit([])
+zero = [neg_inf, 1]
+emit(zero)
+
+one = [zero, 1]
+emit(one)
 
 File.open("echo.eml", "w") do |of|
   $lines.each do |line|
