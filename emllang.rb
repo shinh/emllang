@@ -30,7 +30,8 @@ while true
 
   if b < 0
     if !b.finite?
-      b = STDIN.getc.ord
+      c = STDIN.getc
+      b = c ? c.ord : 0
     elsif b >= -256
       putc b
     end
