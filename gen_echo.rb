@@ -106,7 +106,8 @@ neg_log_ch = input(neg_inf)  # ip=10
 recip_ch = emit_eml(neg_log_ch, "$")
 
 # EOF
-emit_eml(recip_ch, recip_ch)
+maybe_nan = emit_eml(recip_ch, recip_ch)
+emit_eml(maybe_nan, maybe_nan)
 
 log_ch = emit_eml(emit(neg_inf), recip_ch)
 

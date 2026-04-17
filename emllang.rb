@@ -15,18 +15,38 @@ end
 
 mem = [1.0] * prog.size
 
-ip = 0
+nip = 0
 while true
-  a, b = prog[ip]
-  if a < 0 || a >= prog.size
-    raise "OOB read: #{a}"
+  ip = nip
+  nip = (nip + 1) % prog.size
+
+  ai, bi = prog[ip]
+  if ai < 0 || ai >= prog.size
+    raise "OOB read: #{ai}"
   end
-  if b < 0 || b >= prog.size
-    raise "OOB read: #{b}"
+  if bi < 0 || bi >= prog.size
+    raise "OOB read: #{bi}"
   end
 
-  a = mem[a]
-  b = mem[b]
+  a = mem[ai]
+  b = mem[bi]
+
+  if ARGV[1] == "-d"
+    STDERR.puts "ip=#{ip} eml(#{a}(#{ai}), #{b}(#{bi}))"
+  end
+
+  if a.nan?
+    if b.nan?
+      break
+    else
+      printf "%f\n", b
+    end
+    next
+  end
+
+  if b.nan?
+    b = STDIN.gets.to_f
+  end
 
   if b < 0
     if !b.finite?
@@ -43,10 +63,4 @@ while true
       STDERR.puts "ip=#{ip} eml(#{a}, #{b}) => #{mem[ip]}"
     end
   end
-
-  if mem[ip].nan?
-    break
-  end
-
-  ip = (ip + 1) % prog.size
 end
