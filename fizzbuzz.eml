@@ -1,0 +1,192 @@
+10 10 # e
+10 0 # e-1
+1 10 # v2=exp(e-1)
+2 10 # A=exp(v2)=263.734...
+0 10 # exp(e)
+10 4 # 0
+10 5 # +inf
+10 6 # -inf
+3 10 # exp(A)
+7 8 # -A (<-256)
+10 9 # constant 1 / no-op
+7 0 # -1
+11 10 # exp(-1)
+0 2 # u for exp(-10), also Cx
+13 3 # v for exp(-10)
+0 14 # w for exp(-10)
+15 3 # approx exp(-10)
+10 1 # p
+0 0 # q
+17 18 # r
+19 3 # D0=472.329...
+7 20 # logD0:-log
+21 10 # logD0:inv
+7 22 # logD0
+20 10 # expD0
+23 8 # Cshift=D0-A=208.595...
+7 25 # logCshift:-log
+26 10 # logCshift:inv
+1 4 # newline seed
+28 8 # newline code
+1 0 # cx0
+30 13 # Cx=94.424...
+5 12 # 2
+32 10 # exp(2)
+7 33 # -2
+34 10 # exp(-2)
+5 35 # 3
+36 10 # exp(3)
+7 37 # -3
+38 10 # exp(-3)
+5 39 # 4
+40 10 # exp(4)
+32 2 # mod3 H2 arg
+42 0 # mod3 subtractor = H2-1
+43 10 # exp mod3 subtractor
+1 19 # K5 seed
+45 22 # K5=48.906...
+46 10 # exp K5
+40 47 # mod5 H4 arg
+48 0 # mod5 subtractor = H4-1
+49 10 # exp mod5 subtractor
+10 12 # logC_F 1
+10 51 # logC_F 2
+1 52 # logC_F
+2 2 # logC_i 1
+15 54 # logC_i 2
+21 55 # logC_i
+10 17 # logC_z 1
+1 57 # logC_z
+5 3 # logC_u 1
+59 10 # logC_u 2
+11 60 # logC_u
+0 19 # logC_B 1
+10 62 # logC_B 2
+26 63 # logC_B 3
+64 13 # logC_B
+5 25 # logC_ones 1
+66 27 # logC_ones
+11 31 # logC_tens 1
+68 27 # logC_tens
+7 163 # logX old from reciprocal cache
+171 10 # exp S3 old
+70 71 # d3=X-S3
+72 2 # mod3 hit arg
+73 44 # mod3 hit gate: 1 iff divisible by 3
+178 10 # exp S5 old
+70 75 # d5=X-S5
+76 47 # mod5 hit arg
+77 50 # mod5 hit gate: 1 iff divisible by 5
+74 10 # exp gate3
+78 10 # exp gate5
+53 79 # F: C-g
+81 10 # F: exp(C-g)
+7 82 # F: g-C
+56 79 # i: C-g
+84 10 # i: exp(C-g)
+7 85 # i: g-C
+58 79 # z/Fizz: C-g
+87 10 # z/Fizz: exp(C-g)
+7 88 # z/Fizz: g-C
+10 83 # putc F if fizz
+10 86 # putc i if fizz
+10 89 # putc z if fizz
+10 89 # putc z if fizz
+65 80 # B: C-g
+94 10 # B: exp(C-g)
+7 95 # B: g-C
+61 80 # u: C-g
+97 10 # u: exp(C-g)
+7 98 # u: g-C
+58 80 # z/Buzz: C-g
+100 10 # z/Buzz: exp(C-g)
+7 101 # z/Buzz: g-C
+10 96 # putc B if buzz
+10 99 # putc u if buzz
+10 102 # putc z if buzz
+10 102 # putc z if buzz
+80 10 # exp(exp gate5)
+7 107 # -exp(gate5)
+108 10 # exp(-exp(gate5))
+74 109 # exp(g3)+exp(g5)
+110 10 # numeric suppression H
+132 10 # expS old
+70 112 # dpre=X-S
+113 10 # exp(dpre)
+10 114 # e-dpre
+115 10 # exp(e-dpre)
+7 116 # dpre-e
+117 24 # boundary gate
+7 118 # -log(boundary gate)
+119 10 # 1/boundary_gate
+7 132 # S+~10:log old:-log
+121 10 # S+~10:log old:inv
+7 122 # S+~10:log old
+123 16 # S+~10:target
+7 124 # S+~10:log target:-log
+125 10 # S+~10:log target:inv
+7 126 # S+~10:log target
+127 120 # S+~10:target+loggate
+7 128 # S+~10:log adjusted:-log
+129 10 # S+~10:log adjusted:inv
+7 130 # S+~10:log adjusted
+131 118 # S+~10 state
+7 144 # logT old from reciprocal cache
+133 12 # T+1:target
+7 134 # T+1:log target:-log
+135 10 # T+1:log target:inv
+7 136 # T+1:log target
+137 120 # T+1:target+loggate
+7 138 # T+1:log adjusted:-log
+139 10 # T+1:log adjusted:inv
+7 140 # T+1:log adjusted
+141 118 # T+1 state
+7 142 # -logT new
+143 10 # RT=1/T new
+7 144 # logT new from reciprocal
+145 0 # tens digit=T-1
+146 10 # exp(td)
+69 147 # C_tens-td
+148 10 # exp(C_tens-td)
+142 10 # expT
+5 150 # 1-T
+151 10 # lead h1
+152 10 # lead h2
+153 3 # lead exponent
+111 10 # exp H
+7 155 # -H
+156 10 # exp(-H)
+154 157 # combined tens gate
+158 149 # tens output code
+10 159 # putc tens if ordinary number
+70 12 # X state += 1
+7 161 # -logX new
+162 10 # RX=1/X new
+7 163 # logX new from reciprocal
+7 74 # -log gate3
+165 10 # 1/gate3
+164 166 # S3 target+loggate
+7 167 # log S3 adjusted:-log
+168 10 # log S3 adjusted:inv
+7 169 # log S3 adjusted
+170 74 # S3 state
+7 78 # -log gate5
+172 10 # 1/gate5
+164 173 # S5 target+loggate
+7 174 # log S5 adjusted:-log
+175 10 # log S5 adjusted:inv
+7 176 # log S5 adjusted
+177 78 # S5 state
+132 10 # expS new
+164 179 # ones digit = Xnew-Snew
+180 10 # exp digit
+67 181 # C_ones-digit
+182 10 # exp(C_ones-digit)
+111 183 # ones output code / fizzbuzz suppressed
+10 184 # putc ones if ordinary number
+10 29 # putc newline
+145 41 # T-4 for halt
+187 10 # exp(T-4) for halt
+188 10 # overflow at T=11
+189 189 # NaN at T=11
+190 190 # halt
