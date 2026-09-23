@@ -22,7 +22,7 @@ Comments start with `#`. If the program has `N` instructions, it also has `N` me
 At instruction `ip`, let `A=mem[a]` and `B=mem[b]` be the values read from the two addressed memory cells. Then:
 
 * `A = NaN` and `B = NaN`: halt.
-* `A = NaN`: output `b` as a floating-point number; do not modify `mem[ip]`.
+* `A = NaN`: output `B` as a floating-point number; do not modify `mem[ip]`.
 * `B = NaN`: read a floating-point number into `B`, then continue with the ordinary operation.
 * `B = -inf`: read one byte into `B`, then continue with the ordinary operation.
 * `-256 <= B < 0`: output `B` as a byte; do not modify `mem[ip]`.
@@ -55,12 +55,39 @@ Do **not** use `-ffast-math`: emllang intentionally depends on IEEE-754 NaN and 
 The `examples/` directory contains several programs. Notable ones are:
 
 * **FizzBuzz** — counters, periodic state, conditional execution, decimal conversion, and ASCII output, all without jumps.
-* **Mandelbrot** — a parameterized ASCII renderer implemented as a reusable numeric state machine.
+* **Mandelbrot** — a runtime-parameterized ASCII renderer implemented as a reusable numeric state machine.
 * **8 queens** — actual backtracking search expressed through fixed cyclic execution and data-dependent writes; it counts all 92 solutions.
-* **Sudoku** — a backtracking solver with row, column, and 3x3-box constraint checks; it prints the first solution and halts.
+* **Sudoku** — reads a puzzle at runtime, then backtracks with row, column, and 3x3-box constraint checks; it prints the first solution and halts.
 * **Brainfuck interpreter** — reads Brainfuck source at runtime and reconstructs loops inside a language with no jumps.
+* **100 digits of pi** — a decimal spigot that emits digits one at a time using only the ordinary binary64 emllang semantics.
 
 Most nontrivial emllang programs end up looking more like synchronous circuits than ordinary software.
+
+### Runtime-input Mandelbrot
+
+`examples/mandelbrot/mandelbrot.eml` is a fixed 48x24, 3-iteration renderer, but the viewport is read at runtime. Because negative floating-point input is reserved by emllang's byte-I/O semantics, coordinates are supplied in shifted form: `sx = x + 12`, `sy = y + 12`. The four values are `sxmin`, `sxmax`, `symin`, `symax`, one per line.
+
+For the ordinary `[-2, 1] x [-1, 1]` view:
+
+```sh
+./emllang examples/mandelbrot/mandelbrot.eml < examples/mandelbrot/viewport.txt
+```
+
+`examples/mandelbrot/zoom.txt` gives a different runtime viewport to the same `.eml` program.
+
+### Runtime-input Sudoku
+
+`examples/sudoku/sudoku.eml` reads 81 ASCII digits (`0` means blank), ignoring line breaks, then solves the puzzle, prints the first solution, and halts. Both a single 81-digit line and the usual 9 lines of 9 digits are accepted. For example:
+
+```sh
+./emllang examples/sudoku/sudoku.eml < examples/sudoku/puzzle.txt
+```
+
+The puzzle is input data; it is not compiled into the generated solver.
+
+### Pi
+
+`examples/pi100/pi100.eml` computes 100 decimal digits of pi with the normal binary64 interpreter. It never stores a 100-digit approximation in one floating-point value; a decimal spigot keeps bounded state and emits confirmed digits incrementally.
 
 ### Brainfuck interpreter
 

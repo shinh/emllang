@@ -6,10 +6,6 @@ ap=argparse.ArgumentParser(description='Generate a state-machine Mandelbrot rend
 ap.add_argument('--width', type=int, default=48)
 ap.add_argument('--height', type=int, default=24)
 ap.add_argument('--iters', type=int, default=3)
-ap.add_argument('--xmin', default='-2')
-ap.add_argument('--xmax', default='1')
-ap.add_argument('--ymin', default='-1')
-ap.add_argument('--ymax', default='1')
 ap.add_argument('--shift', type=int, default=12, help='positive offset used to encode signed z/c components')
 args=ap.parse_args()
 W,H,N=args.width,args.height,args.iters
@@ -17,16 +13,12 @@ if W < 2 or H < 2: raise SystemExit('width/height must be >=2')
 if N < 1: raise SystemExit('iters must be >=1')
 if N > 3:
     raise SystemExit('current real-number backend safely supports at most 3 iterations on ordinary Mandelbrot viewports; zoom in or extend the generator before using >3')
-xmin,xmax,ymin,ymax=map(Fraction,[args.xmin,args.xmax,args.ymin,args.ymax])
-if not xmin < xmax or not ymin < ymax: raise SystemExit('invalid viewport')
 MVAL=args.shift
-if Fraction(MVAL)+xmin <= 1 or Fraction(MVAL)+ymin <= 1:
-    raise SystemExit('--shift is too small for this viewport')
 
 lines=[]
 def emit(a,b,c=''):
     i=len(lines); lines.append([a,b,c]); return i
-ONE='ONE'; ZERO='ZERO'; NINF='NINF'; X='X'; Y='Y'
+ONE='ONE'; ZERO='ZERO'; NINF='NINF'; X='X'; Y='Y'; INIT='INIT'
 def E(x,c='exp'): return emit(x,ONE,c)
 def nlog(x,c='-log'): return emit(NINF,x,c)
 def neg(x,c='neg'):
@@ -129,30 +121,49 @@ def eq(x,cval,name='eq'):
     h=emit(d,bend,name+':h'); v=emit(h,eq_exp_ee,name+':v'); w=E(v,name+':w'); qw=E(w,name+':expw')
     g=emit(eq_v0,qw,name+':gate'); return E(g,name+':bit')
 
+# One-shot runtime float input. emllang's float-input path can only preserve
+# nonnegative values, so the viewport is supplied in the same shifted coordinate
+# system used internally: sx = x + M, sy = y + M.  One value per line:
+#   sxmin, sxmax, symin, symax
+# For the ordinary [-2,1] x [-1,1] view with M=12, input 10,13,11,13.
+#
+# input_b is NaN on the first VM round and -300 afterwards.  Thus each read
+# instruction consumes one float exactly once, then becomes a no-write state cell.
+not_init=not_bit(INIT,'not INIT')
+gate_inf=nlog(not_init,'INIT -> +inf')      # INIT=1 -> +inf, INIT=0 -> 0
+c301g=add_pos(make_const(301),gate_inf,'301 + INITinf')
+expc301g=E(c301g,'exp(301 + INITinf)')
+input_b=emit(gate_inf,expc301g,'NaN first round, -300 later')
+
+def read_positive_float(name):
+    raw=emit(ZERO,input_b,f'read {name}: 1-log(x)')
+    lx=sub_pos(ONE,raw,f'recover log({name})')
+    return E(lx,f'recover {name}')
+
+sxmin=read_positive_float('sxmin')
+sxmax=read_positive_float('sxmax')
+symin=read_positive_float('symin')
+symax=read_positive_float('symax')
+
 # 1-based raster counters. Initial VM memory is 1, so no bootstrap is needed.
 row_end=eq(X,W,'x == width')
 last_row=eq(Y,H,'y == height')
 done=and2(row_end,last_row,'last pixel')
 
-# Coordinates. Use X/Y directly so no division-by-zero path exists.
-# x = xmin + (xmax-xmin)*(X-1)/(W-1)
-# shifted x = M+x = (M+xmin-stepx) + stepx*X.
-spanx=xmax-xmin; spany=ymax-ymin
-stepx=spanx/Fraction(W-1); stepy=spany/Fraction(H-1)
-base_x=Fraction(MVAL)+xmin-stepx
-base_y=Fraction(MVAL)+ymin-stepy
-if base_x <= 0 or base_y <= 0: raise SystemExit('shift too small after coordinate step')
-
-def scaled_fraction_of_counter(counter, q, name):
-    q=Fraction(q)
-    num=mul_int(counter,q.numerator,name+':num')
-    den=make_const(q.denominator)
-    return div_pos(num,den,name+':div') if q.denominator != 1 else num
-
-cxterm=scaled_fraction_of_counter(X,stepx,'cx step*X')
-cyterm=scaled_fraction_of_counter(Y,stepy,'cy step*Y')
-cxshift=add_pos(frac_const(base_x,'cx base'),cxterm,'cx shifted')
-cyshift=add_pos(frac_const(base_y,'cy base'),cyterm,'cy shifted')
+# Coordinates in shifted space. Use X/Y directly so no division-by-zero path exists.
+# sx = sxmin + (sxmax-sxmin)*(X-1)/(W-1)
+#    = (sxmin-stepx) + stepx*X.
+spanx=sub_pos(sxmax,sxmin,'runtime span x')
+spany=sub_pos(symax,symin,'runtime span y')
+coord_scale=16
+stepx=div_pos(mul_int(spanx,coord_scale,'scaled runtime span x'),make_const((W-1)*coord_scale),'runtime step x')
+stepy=div_pos(mul_int(spany,coord_scale,'scaled runtime span y'),make_const((H-1)*coord_scale),'runtime step y')
+base_x=sub_pos(sxmin,stepx,'runtime base x')
+base_y=sub_pos(symin,stepy,'runtime base y')
+cxterm=mul_pos(X,stepx,'cx step*X')
+cyterm=mul_pos(Y,stepy,'cy step*Y')
+cxshift=add_pos(base_x,cxterm,'cx shifted')
+cyshift=add_pos(base_y,cyterm,'cy shifted')
 
 # Unroll only iterations, not pixels. Every VM round renders one pixel.
 M=make_const(MVAL); TWO_M=make_const(2*MVAL); TWO_M2=make_const(2*MVAL*MVAL)
@@ -212,7 +223,8 @@ x1=inc(X,'X+1'); wre=mul_int(row_end,W,'W*row_end'); xnext=sub_pos(x1,wre,'next 
 ynext=add_pos(Y,row_end,'next Y')
 xidx=copy_nonneg(xnext,'state X')
 yidx=copy_nonneg(ynext,'state Y')
-state_map={'X':xidx,'Y':yidx,'ONE':ONE,'ZERO':ZERO,'NINF':NINF}
+initidx=copy_nonneg(ZERO,'state INIT=0')
+state_map={'X':xidx,'Y':yidx,'INIT':initidx,'ONE':ONE,'ZERO':ZERO,'NINF':NINF}
 
 for row in lines:
     for j in (0,1):
@@ -220,6 +232,6 @@ for row in lines:
             if row[j] not in state_map: raise RuntimeError(f'unpatched {row[j]}')
             row[j]=state_map[row[j]]
 
-print(f'# Mandelbrot state-machine renderer: {W}x{H}, {N} iterations, x=[{xmin},{xmax}], y=[{ymin},{ymax}]')
+print(f'# Runtime-input Mandelbrot renderer: {W}x{H}, {N} iterations. stdin: sxmin, sxmax, symin, symax (one nonnegative float per line), where s = coordinate + {MVAL}.')
 for a,b,c in lines:
     print(f'{a} {b}' + (f' # {c}' if c else ''))
