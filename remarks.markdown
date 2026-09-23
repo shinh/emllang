@@ -57,8 +57,8 @@ The `examples/` directory contains several programs. Notable ones are:
 * **FizzBuzz** — counters, periodic state, conditional execution, decimal conversion, and ASCII output, all without jumps.
 * **Mandelbrot** — a parameterized ASCII renderer implemented as a reusable numeric state machine.
 * **8 queens** — actual backtracking search expressed through fixed cyclic execution and data-dependent writes; it counts all 92 solutions.
+* **Sudoku** — a backtracking solver with row, column, and 3x3-box constraint checks; it prints the first solution and halts.
 * **Brainfuck interpreter** — reads Brainfuck source at runtime and reconstructs loops inside a language with no jumps.
-* **1000 digits of pi** — uses the same language with an arbitrary-precision numerical backend; see its directory for details.
 
 Most nontrivial emllang programs end up looking more like synchronous circuits than ordinary software.
 
