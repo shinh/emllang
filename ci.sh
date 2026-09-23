@@ -29,7 +29,7 @@ diff -u "$TMP/queens.expected" "$TMP/queens.out"
 printf 'Hello world!\n' > "$TMP/bf.expected"
 diff -u "$TMP/bf.expected" "$TMP/bf.out"
 
-# Runtime-input Sudoku
+# Sudoku
 ./emllang examples/sudoku/sudoku.eml \
   < examples/sudoku/puzzle.txt > "$TMP/sudoku.out"
 diff -u examples/sudoku/solution.txt "$TMP/sudoku.out"
@@ -38,7 +38,7 @@ diff -u examples/sudoku/solution.txt "$TMP/sudoku.out"
 ./emllang examples/pi100/pi100.eml > "$TMP/pi100.out"
 diff -u examples/pi100/expected.txt "$TMP/pi100.out"
 
-# Runtime-input Mandelbrot: both inputs should produce a 48x24 image,
+# Mandelbrot: both inputs should produce a 48x24 image,
 # and changing the viewport should change the image.
 ./emllang examples/mandelbrot/mandelbrot.eml \
   < examples/mandelbrot/viewport.txt > "$TMP/mandelbrot.out"
