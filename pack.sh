@@ -3,9 +3,8 @@
 rm entry.zip
 rm -r examples/**/__pycache__
 
-cd ..
+#cd ..
 
 setopt extendedglob
 
-
-zip -r emllang/entry.zip emllang/*.cpp emllang/emllang.py emllang/*.markdown emllang/ci.sh emllang/examples/*~emllang/examples/pi1000
+zip -r entry.zip *.cpp emllang.py *.markdown ci.sh examples/*~examples/pi1000
