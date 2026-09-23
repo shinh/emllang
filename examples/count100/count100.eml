@@ -1,0 +1,110 @@
+10 10 # e
+10 0 # e-1
+1 10 # v2=exp(e-1)
+2 10 # A=exp(v2)=263.734...
+0 10 # exp(e)
+10 4 # 0
+10 5 # +inf
+10 6 # -inf
+3 10 # exp(A)
+7 8 # -A (<-256)
+10 9 # constant 1 / no-op
+7 0 # -1
+11 10 # exp(-1)
+0 2 # u for exp(-10), also Cx
+13 3 # v for exp(-10)
+0 14 # w for exp(-10)
+15 3 # approx exp(-10)
+10 1 # p
+0 0 # q
+17 18 # r
+19 3 # D0=472.329...
+7 20 # logD0:-log
+21 10 # logD0:inv
+7 22 # logD0
+23 0 # D1=D0-1
+20 10 # expD0
+24 10 # expD1
+23 8 # Cshift=D0-A=208.595...
+7 27 # logCshift:-log
+28 10 # logCshift:inv
+7 29 # logCshift
+23 3 # Dgate=D0-v2
+31 10 # expDgate
+1 4 # newline seed
+33 8 # newline code
+1 0 # cx0
+35 13 # Cx=94.424...
+36 10 # expCx
+1 4 # cend0
+10 38 # cend1
+39 1 # Cend=4.76356...
+40 10 # expCend
+7 97 # logX old from reciprocal cache
+63 10 # expS old
+42 43 # dpre=X-S
+44 10 # exp(dpre)
+10 45 # e-dpre
+46 10 # exp(e-dpre)
+7 47 # dpre-e
+48 25 # boundary gate
+7 49 # -log(boundary gate)
+50 10 # 1/boundary_gate
+7 63 # S+~10:log old:-log
+52 10 # S+~10:log old:inv
+7 53 # S+~10:log old
+54 16 # S+~10:target
+7 55 # S+~10:log target:-log
+56 10 # S+~10:log target:inv
+7 57 # S+~10:log target
+58 51 # S+~10:target+loggate
+7 59 # S+~10:log adjusted:-log
+60 10 # S+~10:log adjusted:inv
+7 61 # S+~10:log adjusted
+62 49 # S+~10 state
+7 75 # logT old from reciprocal cache
+64 12 # T+1:target
+7 65 # T+1:log target:-log
+66 10 # T+1:log target:inv
+7 67 # T+1:log target
+68 51 # T+1:target+loggate
+7 69 # T+1:log adjusted:-log
+70 10 # T+1:log adjusted:inv
+7 71 # T+1:log adjusted
+72 49 # T+1 state
+7 73 # -logT new
+74 10 # RT=1/T new
+7 75 # logT new from reciprocal
+76 41 # T-Cend
+77 32 # end gate
+0 78 # tens wrap state
+42 37 # X-Cx
+80 26 # special '1' code
+10 81 # putc special '1'
+79 10 # expR
+76 83 # tens digit-ish
+84 10 # exp(td)
+30 85 # Cshift-td
+86 10 # exp(Cshift-td)
+73 10 # expT
+5 88 # 1-T
+89 10 # lead h1
+90 10 # lead h2
+91 3 # lead exponent
+92 87 # tens output code
+10 93 # putc tens
+42 12 # X state += 1
+7 95 # -logX new
+96 10 # RX=1/X new
+7 97 # logX new from reciprocal
+63 10 # expS new
+98 99 # ones digit = Xnew-Snew
+100 10 # exp digit
+30 101 # Cshift-digit
+102 10 # exp(Cshift-digit)
+7 103 # digit-Cshift
+10 104 # putc ones
+10 34 # putc newline
+6 78 # halt inf at 100
+107 107 # halt nan at 100
+108 108 # halt

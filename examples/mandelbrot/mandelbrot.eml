@@ -1,0 +1,1264 @@
+# Mandelbrot state-machine renderer: 48x24, 3 iterations, x=[-2,1], y=[-1,1]
+10 10 # e
+10 0 # e-1
+1 10 # v2
+2 10 # A=263...
+0 10 # exp(e)
+10 4 # 0
+10 5 # +inf
+10 6 # -inf
+3 10 # exp(A)
+7 8 # no-op sentinel
+10 9 # constant 1
+4 10 # eq:exp(exp(e))
+7 10 # const 2:logx:-log
+12 10 # const 2:logx:inv
+7 13 # const 2:logx
+10 10 # const 2:negy:exp
+7 15 # const 2:negy
+16 10 # const 2:exp(-y)
+14 17 # const 2
+18 11 # eq:v0
+7 1258 # eq log X:-log
+20 10 # eq log X:inv
+7 21 # eq log X
+7 10 # const 3:logx:-log
+23 10 # const 3:logx:inv
+7 24 # const 3:logx
+18 10 # const 3:negy:exp
+7 26 # const 3:negy
+27 10 # const 3:exp(-y)
+25 28 # const 3
+7 29 # const 6:logx:-log
+30 10 # const 6:logx:inv
+7 31 # const 6:logx
+29 10 # const 6:negy:exp
+7 33 # const 6:negy
+34 10 # const 6:exp(-y)
+32 35 # const 6
+7 36 # const 12:logx:-log
+37 10 # const 12:logx:inv
+7 38 # const 12:logx
+36 10 # const 12:negy:exp
+7 40 # const 12:negy
+41 10 # const 12:exp(-y)
+39 42 # const 12
+7 43 # const 24:logx:-log
+44 10 # const 24:logx:inv
+7 45 # const 24:logx
+43 10 # const 24:negy:exp
+7 47 # const 24:negy
+48 10 # const 24:exp(-y)
+46 49 # const 24
+7 50 # const 48:logx:-log
+51 10 # const 48:logx:inv
+7 52 # const 48:logx
+50 10 # const 48:negy:exp
+7 54 # const 48:negy
+55 10 # const 48:exp(-y)
+53 56 # const 48
+57 10 # eq exp 48
+22 58 # x == width:d
+59 10 # x == width:ed
+7 60 # x == width:-d
+61 10 # x == width:e-d
+62 10 # x == width:exp(e-d)
+7 63 # x == width:-e-d
+64 10 # x == width:exp(-e-d)
+59 65 # x == width:h
+66 11 # x == width:v
+67 10 # x == width:w
+68 10 # x == width:expw
+19 69 # x == width:gate
+70 10 # x == width:bit
+7 1262 # eq log Y:-log
+72 10 # eq log Y:inv
+7 73 # eq log Y
+50 10 # eq exp 24
+74 75 # y == height:d
+76 10 # y == height:ed
+7 77 # y == height:-d
+78 10 # y == height:e-d
+79 10 # y == height:exp(e-d)
+7 80 # y == height:-e-d
+81 10 # y == height:exp(-e-d)
+76 82 # y == height:h
+83 11 # y == height:v
+84 10 # y == height:w
+85 10 # y == height:expw
+19 86 # y == height:gate
+87 10 # y == height:bit
+7 71 # last pixel:faila
+89 88 # last pixel:h
+7 90 # last pixel:gate
+91 10 # last pixel:bit
+7 1258 # cx step*X:num:x2:logx:-log
+93 10 # cx step*X:num:x2:logx:inv
+7 94 # cx step*X:num:x2:logx
+1258 10 # cx step*X:num:x2:negy:exp
+7 96 # cx step*X:num:x2:negy
+97 10 # cx step*X:num:x2:exp(-y)
+95 98 # cx step*X:num:x2
+7 1258 # cx step*X:num:acc1:logx:-log
+100 10 # cx step*X:num:acc1:logx:inv
+7 101 # cx step*X:num:acc1:logx
+99 10 # cx step*X:num:acc1:negy:exp
+7 103 # cx step*X:num:acc1:negy
+104 10 # cx step*X:num:acc1:exp(-y)
+102 105 # cx step*X:num:acc1
+7 18 # const 5:logx:-log
+107 10 # const 5:logx:inv
+7 108 # const 5:logx
+29 10 # const 5:negy:exp
+7 110 # const 5:negy
+111 10 # const 5:exp(-y)
+109 112 # const 5
+7 113 # const 11:logx:-log
+114 10 # const 11:logx:inv
+7 115 # const 11:logx
+36 10 # const 11:negy:exp
+7 117 # const 11:negy
+118 10 # const 11:exp(-y)
+116 119 # const 11
+7 120 # const 23:logx:-log
+121 10 # const 23:logx:inv
+7 122 # const 23:logx
+43 10 # const 23:negy:exp
+7 124 # const 23:negy
+125 10 # const 23:exp(-y)
+123 126 # const 23
+7 127 # const 47:logx:-log
+128 10 # const 47:logx:inv
+7 129 # const 47:logx
+50 10 # const 47:negy:exp
+7 131 # const 47:negy
+132 10 # const 47:exp(-y)
+130 133 # const 47
+7 106 # cx step*X:div:lx:-log
+135 10 # cx step*X:div:lx:inv
+7 136 # cx step*X:div:lx
+7 134 # cx step*X:div:ly:-log
+138 10 # cx step*X:div:ly:inv
+7 139 # cx step*X:div:ly
+7 137 # cx step*X:div:difflog:logx:-log
+141 10 # cx step*X:div:difflog:logx:inv
+7 142 # cx step*X:div:difflog:logx
+140 10 # cx step*X:div:difflog:expy
+143 144 # cx step*X:div:difflog
+145 10 # cx step*X:div
+7 1262 # cy step*Y:num:x2:logx:-log
+147 10 # cy step*Y:num:x2:logx:inv
+7 148 # cy step*Y:num:x2:logx
+1262 10 # cy step*Y:num:x2:negy:exp
+7 150 # cy step*Y:num:x2:negy
+151 10 # cy step*Y:num:x2:exp(-y)
+149 152 # cy step*Y:num:x2
+7 153 # cy step*Y:div:lx:-log
+154 10 # cy step*Y:div:lx:inv
+7 155 # cy step*Y:div:lx
+7 127 # cy step*Y:div:ly:-log
+157 10 # cy step*Y:div:ly:inv
+7 158 # cy step*Y:div:ly
+7 156 # cy step*Y:div:difflog:logx:-log
+160 10 # cy step*Y:div:difflog:logx:inv
+7 161 # cy step*Y:div:difflog:logx
+159 10 # cy step*Y:div:difflog:expy
+162 163 # cy step*Y:div:difflog
+164 10 # cy step*Y:div
+7 18 # const 4:logx:-log
+166 10 # const 4:logx:inv
+7 167 # const 4:logx
+18 10 # const 4:negy:exp
+7 169 # const 4:negy
+170 10 # const 4:exp(-y)
+168 171 # const 4
+7 29 # const 7:logx:-log
+173 10 # const 7:logx:inv
+7 174 # const 7:logx
+172 10 # const 7:negy:exp
+7 176 # const 7:negy
+177 10 # const 7:exp(-y)
+175 178 # const 7
+7 179 # const 14:logx:-log
+180 10 # const 14:logx:inv
+7 181 # const 14:logx
+179 10 # const 14:negy:exp
+7 183 # const 14:negy
+184 10 # const 14:exp(-y)
+182 185 # const 14
+7 172 # const 8:logx:-log
+187 10 # const 8:logx:inv
+7 188 # const 8:logx
+172 10 # const 8:negy:exp
+7 190 # const 8:negy
+191 10 # const 8:exp(-y)
+189 192 # const 8
+7 179 # const 15:logx:-log
+194 10 # const 15:logx:inv
+7 195 # const 15:logx
+193 10 # const 15:negy:exp
+7 197 # const 15:negy
+198 10 # const 15:exp(-y)
+196 199 # const 15
+7 186 # const 29:logx:-log
+201 10 # const 29:logx:inv
+7 202 # const 29:logx
+200 10 # const 29:negy:exp
+7 204 # const 29:negy
+205 10 # const 29:exp(-y)
+203 206 # const 29
+7 207 # const 58:logx:-log
+208 10 # const 58:logx:inv
+7 209 # const 58:logx
+207 10 # const 58:negy:exp
+7 211 # const 58:negy
+212 10 # const 58:exp(-y)
+210 213 # const 58
+7 214 # const 116:logx:-log
+215 10 # const 116:logx:inv
+7 216 # const 116:logx
+214 10 # const 116:negy:exp
+7 218 # const 116:negy
+219 10 # const 116:exp(-y)
+217 220 # const 116
+7 200 # const 30:logx:-log
+222 10 # const 30:logx:inv
+7 223 # const 30:logx
+200 10 # const 30:negy:exp
+7 225 # const 30:negy
+226 10 # const 30:exp(-y)
+224 227 # const 30
+7 207 # const 59:logx:-log
+229 10 # const 59:logx:inv
+7 230 # const 59:logx
+228 10 # const 59:negy:exp
+7 232 # const 59:negy
+233 10 # const 59:exp(-y)
+231 234 # const 59
+7 214 # const 117:logx:-log
+236 10 # const 117:logx:inv
+7 237 # const 117:logx
+235 10 # const 117:negy:exp
+7 239 # const 117:negy
+240 10 # const 117:exp(-y)
+238 241 # const 117
+7 221 # const 233:logx:-log
+243 10 # const 233:logx:inv
+7 244 # const 233:logx
+242 10 # const 233:negy:exp
+7 246 # const 233:negy
+247 10 # const 233:exp(-y)
+245 248 # const 233
+7 242 # const 234:logx:-log
+250 10 # const 234:logx:inv
+7 251 # const 234:logx
+242 10 # const 234:negy:exp
+7 253 # const 234:negy
+254 10 # const 234:exp(-y)
+252 255 # const 234
+7 249 # const 467:logx:-log
+257 10 # const 467:logx:inv
+7 258 # const 467:logx
+256 10 # const 467:negy:exp
+7 260 # const 467:negy
+261 10 # const 467:exp(-y)
+259 262 # const 467
+7 263 # cx base:lx:-log
+264 10 # cx base:lx:inv
+7 265 # cx base:lx
+7 134 # cx base:ly:-log
+267 10 # cx base:ly:inv
+7 268 # cx base:ly
+7 266 # cx base:difflog:logx:-log
+270 10 # cx base:difflog:logx:inv
+7 271 # cx base:difflog:logx
+269 10 # cx base:difflog:expy
+272 273 # cx base:difflog
+274 10 # cx base
+7 275 # cx shifted:logx:-log
+276 10 # cx shifted:logx:inv
+7 277 # cx shifted:logx
+146 10 # cx shifted:negy:exp
+7 279 # cx shifted:negy
+280 10 # cx shifted:exp(-y)
+278 281 # cx shifted
+7 193 # const 16:logx:-log
+283 10 # const 16:logx:inv
+7 284 # const 16:logx
+193 10 # const 16:negy:exp
+7 286 # const 16:negy
+287 10 # const 16:exp(-y)
+285 288 # const 16
+7 200 # const 31:logx:-log
+290 10 # const 31:logx:inv
+7 291 # const 31:logx
+289 10 # const 31:negy:exp
+7 293 # const 31:negy
+294 10 # const 31:exp(-y)
+292 295 # const 31
+7 296 # const 62:logx:-log
+297 10 # const 62:logx:inv
+7 298 # const 62:logx
+296 10 # const 62:negy:exp
+7 300 # const 62:negy
+301 10 # const 62:exp(-y)
+299 302 # const 62
+7 289 # const 32:logx:-log
+304 10 # const 32:logx:inv
+7 305 # const 32:logx
+289 10 # const 32:negy:exp
+7 307 # const 32:negy
+308 10 # const 32:exp(-y)
+306 309 # const 32
+7 296 # const 63:logx:-log
+311 10 # const 63:logx:inv
+7 312 # const 63:logx
+310 10 # const 63:negy:exp
+7 314 # const 63:negy
+315 10 # const 63:exp(-y)
+313 316 # const 63
+7 303 # const 125:logx:-log
+318 10 # const 125:logx:inv
+7 319 # const 125:logx
+317 10 # const 125:negy:exp
+7 321 # const 125:negy
+322 10 # const 125:exp(-y)
+320 323 # const 125
+7 317 # const 126:logx:-log
+325 10 # const 126:logx:inv
+7 326 # const 126:logx
+317 10 # const 126:negy:exp
+7 328 # const 126:negy
+329 10 # const 126:exp(-y)
+327 330 # const 126
+7 324 # const 251:logx:-log
+332 10 # const 251:logx:inv
+7 333 # const 251:logx
+331 10 # const 251:negy:exp
+7 335 # const 251:negy
+336 10 # const 251:exp(-y)
+334 337 # const 251
+7 338 # cy base:lx:-log
+339 10 # cy base:lx:inv
+7 340 # cy base:lx
+7 127 # cy base:ly:-log
+342 10 # cy base:ly:inv
+7 343 # cy base:ly
+7 341 # cy base:difflog:logx:-log
+345 10 # cy base:difflog:logx:inv
+7 346 # cy base:difflog:logx
+344 10 # cy base:difflog:expy
+347 348 # cy base:difflog
+349 10 # cy base
+7 350 # cy shifted:logx:-log
+351 10 # cy shifted:logx:inv
+7 352 # cy shifted:logx
+165 10 # cy shifted:negy:exp
+7 354 # cy shifted:negy
+355 10 # cy shifted:exp(-y)
+353 356 # cy shifted
+7 172 # const 9:logx:-log
+358 10 # const 9:logx:inv
+7 359 # const 9:logx
+113 10 # const 9:negy:exp
+7 361 # const 9:negy
+362 10 # const 9:exp(-y)
+360 363 # const 9
+7 364 # const 18:logx:-log
+365 10 # const 18:logx:inv
+7 366 # const 18:logx
+364 10 # const 18:negy:exp
+7 368 # const 18:negy
+369 10 # const 18:exp(-y)
+367 370 # const 18
+7 371 # const 36:logx:-log
+372 10 # const 36:logx:inv
+7 373 # const 36:logx
+371 10 # const 36:negy:exp
+7 375 # const 36:negy
+376 10 # const 36:exp(-y)
+374 377 # const 36
+7 378 # const 72:logx:-log
+379 10 # const 72:logx:inv
+7 380 # const 72:logx
+378 10 # const 72:negy:exp
+7 382 # const 72:negy
+383 10 # const 72:exp(-y)
+381 384 # const 72
+7 385 # const 144:logx:-log
+386 10 # const 144:logx:inv
+7 387 # const 144:logx
+385 10 # const 144:negy:exp
+7 389 # const 144:negy
+390 10 # const 144:exp(-y)
+388 391 # const 144
+7 392 # const 288:logx:-log
+393 10 # const 288:logx:inv
+7 394 # const 288:logx
+392 10 # const 288:negy:exp
+7 396 # const 288:negy
+397 10 # const 288:exp(-y)
+395 398 # const 288
+7 43 # iter0:u2:lx:-log
+400 10 # iter0:u2:lx:inv
+7 401 # iter0:u2:lx
+7 43 # iter0:u2:ly:-log
+403 10 # iter0:u2:ly:inv
+7 404 # iter0:u2:ly
+7 402 # iter0:u2:sumlog:logx:-log
+406 10 # iter0:u2:sumlog:logx:inv
+7 407 # iter0:u2:sumlog:logx
+405 10 # iter0:u2:sumlog:negy:exp
+7 409 # iter0:u2:sumlog:negy
+410 10 # iter0:u2:sumlog:exp(-y)
+408 411 # iter0:u2:sumlog
+412 10 # iter0:u2
+7 43 # iter0:v2:lx:-log
+414 10 # iter0:v2:lx:inv
+7 415 # iter0:v2:lx
+7 43 # iter0:v2:ly:-log
+417 10 # iter0:v2:ly:inv
+7 418 # iter0:v2:ly
+7 416 # iter0:v2:sumlog:logx:-log
+420 10 # iter0:v2:sumlog:logx:inv
+7 421 # iter0:v2:sumlog:logx
+419 10 # iter0:v2:sumlog:negy:exp
+7 423 # iter0:v2:sumlog:negy
+424 10 # iter0:v2:sumlog:exp(-y)
+422 425 # iter0:v2:sumlog
+426 10 # iter0:v2
+7 50 # iter0:2Mv:lx:-log
+428 10 # iter0:2Mv:lx:inv
+7 429 # iter0:2Mv:lx
+7 43 # iter0:2Mv:ly:-log
+431 10 # iter0:2Mv:ly:inv
+7 432 # iter0:2Mv:ly
+7 430 # iter0:2Mv:sumlog:logx:-log
+434 10 # iter0:2Mv:sumlog:logx:inv
+7 435 # iter0:2Mv:sumlog:logx
+433 10 # iter0:2Mv:sumlog:negy:exp
+7 437 # iter0:2Mv:sumlog:negy
+438 10 # iter0:2Mv:sumlog:exp(-y)
+436 439 # iter0:2Mv:sumlog
+440 10 # iter0:2Mv
+7 50 # iter0:2Mu:lx:-log
+442 10 # iter0:2Mu:lx:inv
+7 443 # iter0:2Mu:lx
+7 43 # iter0:2Mu:ly:-log
+445 10 # iter0:2Mu:ly:inv
+7 446 # iter0:2Mu:ly
+7 444 # iter0:2Mu:sumlog:logx:-log
+448 10 # iter0:2Mu:sumlog:logx:inv
+7 449 # iter0:2Mu:sumlog:logx
+447 10 # iter0:2Mu:sumlog:negy:exp
+7 451 # iter0:2Mu:sumlog:negy
+452 10 # iter0:2Mu:sumlog:exp(-y)
+450 453 # iter0:2Mu:sumlog
+454 10 # iter0:2Mu
+7 413 # iter0:posu1:logx:-log
+456 10 # iter0:posu1:logx:inv
+7 457 # iter0:posu1:logx
+441 10 # iter0:posu1:negy:exp
+7 459 # iter0:posu1:negy
+460 10 # iter0:posu1:exp(-y)
+458 461 # iter0:posu1
+7 462 # iter0:posu2:logx:-log
+463 10 # iter0:posu2:logx:inv
+7 464 # iter0:posu2:logx
+282 10 # iter0:posu2:negy:exp
+7 466 # iter0:posu2:negy
+467 10 # iter0:posu2:exp(-y)
+465 468 # iter0:posu2
+7 427 # iter0:negu:logx:-log
+470 10 # iter0:negu:logx:inv
+7 471 # iter0:negu:logx
+455 10 # iter0:negu:negy:exp
+7 473 # iter0:negu:negy
+474 10 # iter0:negu:exp(-y)
+472 475 # iter0:negu
+7 469 # iter0:u:logx:-log
+477 10 # iter0:u:logx:inv
+7 478 # iter0:u:logx
+476 10 # iter0:u:expy
+479 480 # iter0:u
+7 43 # iter0:uv:lx:-log
+482 10 # iter0:uv:lx:inv
+7 483 # iter0:uv:lx
+7 43 # iter0:uv:ly:-log
+485 10 # iter0:uv:ly:inv
+7 486 # iter0:uv:ly
+7 484 # iter0:uv:sumlog:logx:-log
+488 10 # iter0:uv:sumlog:logx:inv
+7 489 # iter0:uv:sumlog:logx
+487 10 # iter0:uv:sumlog:negy:exp
+7 491 # iter0:uv:sumlog:negy
+492 10 # iter0:uv:sumlog:exp(-y)
+490 493 # iter0:uv:sumlog
+494 10 # iter0:uv
+7 495 # iter0:2uv:logx:-log
+496 10 # iter0:2uv:logx:inv
+7 497 # iter0:2uv:logx
+495 10 # iter0:2uv:negy:exp
+7 499 # iter0:2uv:negy
+500 10 # iter0:2uv:exp(-y)
+498 501 # iter0:2uv
+7 502 # iter0:posv1:logx:-log
+503 10 # iter0:posv1:logx:inv
+7 504 # iter0:posv1:logx
+399 10 # iter0:posv1:negy:exp
+7 506 # iter0:posv1:negy
+507 10 # iter0:posv1:exp(-y)
+505 508 # iter0:posv1
+7 509 # iter0:posv2:logx:-log
+510 10 # iter0:posv2:logx:inv
+7 511 # iter0:posv2:logx
+357 10 # iter0:posv2:negy:exp
+7 513 # iter0:posv2:negy
+514 10 # iter0:posv2:exp(-y)
+512 515 # iter0:posv2
+7 455 # iter0:negv:logx:-log
+517 10 # iter0:negv:logx:inv
+7 518 # iter0:negv:logx
+441 10 # iter0:negv:negy:exp
+7 520 # iter0:negv:negy
+521 10 # iter0:negv:exp(-y)
+519 522 # iter0:negv
+7 516 # iter0:v:logx:-log
+524 10 # iter0:v:logx:inv
+7 525 # iter0:v:logx
+523 10 # iter0:v:expy
+526 527 # iter0:v
+7 481 # iter1:u2:lx:-log
+529 10 # iter1:u2:lx:inv
+7 530 # iter1:u2:lx
+7 481 # iter1:u2:ly:-log
+532 10 # iter1:u2:ly:inv
+7 533 # iter1:u2:ly
+7 531 # iter1:u2:sumlog:logx:-log
+535 10 # iter1:u2:sumlog:logx:inv
+7 536 # iter1:u2:sumlog:logx
+534 10 # iter1:u2:sumlog:negy:exp
+7 538 # iter1:u2:sumlog:negy
+539 10 # iter1:u2:sumlog:exp(-y)
+537 540 # iter1:u2:sumlog
+541 10 # iter1:u2
+7 528 # iter1:v2:lx:-log
+543 10 # iter1:v2:lx:inv
+7 544 # iter1:v2:lx
+7 528 # iter1:v2:ly:-log
+546 10 # iter1:v2:ly:inv
+7 547 # iter1:v2:ly
+7 545 # iter1:v2:sumlog:logx:-log
+549 10 # iter1:v2:sumlog:logx:inv
+7 550 # iter1:v2:sumlog:logx
+548 10 # iter1:v2:sumlog:negy:exp
+7 552 # iter1:v2:sumlog:negy
+553 10 # iter1:v2:sumlog:exp(-y)
+551 554 # iter1:v2:sumlog
+555 10 # iter1:v2
+7 50 # iter1:2Mv:lx:-log
+557 10 # iter1:2Mv:lx:inv
+7 558 # iter1:2Mv:lx
+7 528 # iter1:2Mv:ly:-log
+560 10 # iter1:2Mv:ly:inv
+7 561 # iter1:2Mv:ly
+7 559 # iter1:2Mv:sumlog:logx:-log
+563 10 # iter1:2Mv:sumlog:logx:inv
+7 564 # iter1:2Mv:sumlog:logx
+562 10 # iter1:2Mv:sumlog:negy:exp
+7 566 # iter1:2Mv:sumlog:negy
+567 10 # iter1:2Mv:sumlog:exp(-y)
+565 568 # iter1:2Mv:sumlog
+569 10 # iter1:2Mv
+7 50 # iter1:2Mu:lx:-log
+571 10 # iter1:2Mu:lx:inv
+7 572 # iter1:2Mu:lx
+7 481 # iter1:2Mu:ly:-log
+574 10 # iter1:2Mu:ly:inv
+7 575 # iter1:2Mu:ly
+7 573 # iter1:2Mu:sumlog:logx:-log
+577 10 # iter1:2Mu:sumlog:logx:inv
+7 578 # iter1:2Mu:sumlog:logx
+576 10 # iter1:2Mu:sumlog:negy:exp
+7 580 # iter1:2Mu:sumlog:negy
+581 10 # iter1:2Mu:sumlog:exp(-y)
+579 582 # iter1:2Mu:sumlog
+583 10 # iter1:2Mu
+7 542 # iter1:posu1:logx:-log
+585 10 # iter1:posu1:logx:inv
+7 586 # iter1:posu1:logx
+570 10 # iter1:posu1:negy:exp
+7 588 # iter1:posu1:negy
+589 10 # iter1:posu1:exp(-y)
+587 590 # iter1:posu1
+7 591 # iter1:posu2:logx:-log
+592 10 # iter1:posu2:logx:inv
+7 593 # iter1:posu2:logx
+282 10 # iter1:posu2:negy:exp
+7 595 # iter1:posu2:negy
+596 10 # iter1:posu2:exp(-y)
+594 597 # iter1:posu2
+7 556 # iter1:negu:logx:-log
+599 10 # iter1:negu:logx:inv
+7 600 # iter1:negu:logx
+584 10 # iter1:negu:negy:exp
+7 602 # iter1:negu:negy
+603 10 # iter1:negu:exp(-y)
+601 604 # iter1:negu
+7 598 # iter1:u:logx:-log
+606 10 # iter1:u:logx:inv
+7 607 # iter1:u:logx
+605 10 # iter1:u:expy
+608 609 # iter1:u
+7 481 # iter1:uv:lx:-log
+611 10 # iter1:uv:lx:inv
+7 612 # iter1:uv:lx
+7 528 # iter1:uv:ly:-log
+614 10 # iter1:uv:ly:inv
+7 615 # iter1:uv:ly
+7 613 # iter1:uv:sumlog:logx:-log
+617 10 # iter1:uv:sumlog:logx:inv
+7 618 # iter1:uv:sumlog:logx
+616 10 # iter1:uv:sumlog:negy:exp
+7 620 # iter1:uv:sumlog:negy
+621 10 # iter1:uv:sumlog:exp(-y)
+619 622 # iter1:uv:sumlog
+623 10 # iter1:uv
+7 624 # iter1:2uv:logx:-log
+625 10 # iter1:2uv:logx:inv
+7 626 # iter1:2uv:logx
+624 10 # iter1:2uv:negy:exp
+7 628 # iter1:2uv:negy
+629 10 # iter1:2uv:exp(-y)
+627 630 # iter1:2uv
+7 631 # iter1:posv1:logx:-log
+632 10 # iter1:posv1:logx:inv
+7 633 # iter1:posv1:logx
+399 10 # iter1:posv1:negy:exp
+7 635 # iter1:posv1:negy
+636 10 # iter1:posv1:exp(-y)
+634 637 # iter1:posv1
+7 638 # iter1:posv2:logx:-log
+639 10 # iter1:posv2:logx:inv
+7 640 # iter1:posv2:logx
+357 10 # iter1:posv2:negy:exp
+7 642 # iter1:posv2:negy
+643 10 # iter1:posv2:exp(-y)
+641 644 # iter1:posv2
+7 584 # iter1:negv:logx:-log
+646 10 # iter1:negv:logx:inv
+7 647 # iter1:negv:logx
+570 10 # iter1:negv:negy:exp
+7 649 # iter1:negv:negy
+650 10 # iter1:negv:exp(-y)
+648 651 # iter1:negv
+7 645 # iter1:v:logx:-log
+653 10 # iter1:v:logx:inv
+7 654 # iter1:v:logx
+652 10 # iter1:v:expy
+655 656 # iter1:v
+7 610 # iter2:u2:lx:-log
+658 10 # iter2:u2:lx:inv
+7 659 # iter2:u2:lx
+7 610 # iter2:u2:ly:-log
+661 10 # iter2:u2:ly:inv
+7 662 # iter2:u2:ly
+7 660 # iter2:u2:sumlog:logx:-log
+664 10 # iter2:u2:sumlog:logx:inv
+7 665 # iter2:u2:sumlog:logx
+663 10 # iter2:u2:sumlog:negy:exp
+7 667 # iter2:u2:sumlog:negy
+668 10 # iter2:u2:sumlog:exp(-y)
+666 669 # iter2:u2:sumlog
+670 10 # iter2:u2
+7 657 # iter2:v2:lx:-log
+672 10 # iter2:v2:lx:inv
+7 673 # iter2:v2:lx
+7 657 # iter2:v2:ly:-log
+675 10 # iter2:v2:ly:inv
+7 676 # iter2:v2:ly
+7 674 # iter2:v2:sumlog:logx:-log
+678 10 # iter2:v2:sumlog:logx:inv
+7 679 # iter2:v2:sumlog:logx
+677 10 # iter2:v2:sumlog:negy:exp
+7 681 # iter2:v2:sumlog:negy
+682 10 # iter2:v2:sumlog:exp(-y)
+680 683 # iter2:v2:sumlog
+684 10 # iter2:v2
+7 50 # iter2:2Mv:lx:-log
+686 10 # iter2:2Mv:lx:inv
+7 687 # iter2:2Mv:lx
+7 657 # iter2:2Mv:ly:-log
+689 10 # iter2:2Mv:ly:inv
+7 690 # iter2:2Mv:ly
+7 688 # iter2:2Mv:sumlog:logx:-log
+692 10 # iter2:2Mv:sumlog:logx:inv
+7 693 # iter2:2Mv:sumlog:logx
+691 10 # iter2:2Mv:sumlog:negy:exp
+7 695 # iter2:2Mv:sumlog:negy
+696 10 # iter2:2Mv:sumlog:exp(-y)
+694 697 # iter2:2Mv:sumlog
+698 10 # iter2:2Mv
+7 50 # iter2:2Mu:lx:-log
+700 10 # iter2:2Mu:lx:inv
+7 701 # iter2:2Mu:lx
+7 610 # iter2:2Mu:ly:-log
+703 10 # iter2:2Mu:ly:inv
+7 704 # iter2:2Mu:ly
+7 702 # iter2:2Mu:sumlog:logx:-log
+706 10 # iter2:2Mu:sumlog:logx:inv
+7 707 # iter2:2Mu:sumlog:logx
+705 10 # iter2:2Mu:sumlog:negy:exp
+7 709 # iter2:2Mu:sumlog:negy
+710 10 # iter2:2Mu:sumlog:exp(-y)
+708 711 # iter2:2Mu:sumlog
+712 10 # iter2:2Mu
+7 671 # iter2:posu1:logx:-log
+714 10 # iter2:posu1:logx:inv
+7 715 # iter2:posu1:logx
+699 10 # iter2:posu1:negy:exp
+7 717 # iter2:posu1:negy
+718 10 # iter2:posu1:exp(-y)
+716 719 # iter2:posu1
+7 720 # iter2:posu2:logx:-log
+721 10 # iter2:posu2:logx:inv
+7 722 # iter2:posu2:logx
+282 10 # iter2:posu2:negy:exp
+7 724 # iter2:posu2:negy
+725 10 # iter2:posu2:exp(-y)
+723 726 # iter2:posu2
+7 685 # iter2:negu:logx:-log
+728 10 # iter2:negu:logx:inv
+7 729 # iter2:negu:logx
+713 10 # iter2:negu:negy:exp
+7 731 # iter2:negu:negy
+732 10 # iter2:negu:exp(-y)
+730 733 # iter2:negu
+7 727 # iter2:u:logx:-log
+735 10 # iter2:u:logx:inv
+7 736 # iter2:u:logx
+734 10 # iter2:u:expy
+737 738 # iter2:u
+7 610 # iter2:uv:lx:-log
+740 10 # iter2:uv:lx:inv
+7 741 # iter2:uv:lx
+7 657 # iter2:uv:ly:-log
+743 10 # iter2:uv:ly:inv
+7 744 # iter2:uv:ly
+7 742 # iter2:uv:sumlog:logx:-log
+746 10 # iter2:uv:sumlog:logx:inv
+7 747 # iter2:uv:sumlog:logx
+745 10 # iter2:uv:sumlog:negy:exp
+7 749 # iter2:uv:sumlog:negy
+750 10 # iter2:uv:sumlog:exp(-y)
+748 751 # iter2:uv:sumlog
+752 10 # iter2:uv
+7 753 # iter2:2uv:logx:-log
+754 10 # iter2:2uv:logx:inv
+7 755 # iter2:2uv:logx
+753 10 # iter2:2uv:negy:exp
+7 757 # iter2:2uv:negy
+758 10 # iter2:2uv:exp(-y)
+756 759 # iter2:2uv
+7 760 # iter2:posv1:logx:-log
+761 10 # iter2:posv1:logx:inv
+7 762 # iter2:posv1:logx
+399 10 # iter2:posv1:negy:exp
+7 764 # iter2:posv1:negy
+765 10 # iter2:posv1:exp(-y)
+763 766 # iter2:posv1
+7 767 # iter2:posv2:logx:-log
+768 10 # iter2:posv2:logx:inv
+7 769 # iter2:posv2:logx
+357 10 # iter2:posv2:negy:exp
+7 771 # iter2:posv2:negy
+772 10 # iter2:posv2:exp(-y)
+770 773 # iter2:posv2
+7 713 # iter2:negv:logx:-log
+775 10 # iter2:negv:logx:inv
+7 776 # iter2:negv:logx
+699 10 # iter2:negv:negy:exp
+7 778 # iter2:negv:negy
+779 10 # iter2:negv:exp(-y)
+777 780 # iter2:negv
+7 774 # iter2:v:logx:-log
+782 10 # iter2:v:logx:inv
+7 783 # iter2:v:logx
+781 10 # iter2:v:expy
+784 785 # iter2:v
+7 739 # d2:u2:lx:-log
+787 10 # d2:u2:lx:inv
+7 788 # d2:u2:lx
+7 739 # d2:u2:ly:-log
+790 10 # d2:u2:ly:inv
+7 791 # d2:u2:ly
+7 789 # d2:u2:sumlog:logx:-log
+793 10 # d2:u2:sumlog:logx:inv
+7 794 # d2:u2:sumlog:logx
+792 10 # d2:u2:sumlog:negy:exp
+7 796 # d2:u2:sumlog:negy
+797 10 # d2:u2:sumlog:exp(-y)
+795 798 # d2:u2:sumlog
+799 10 # d2:u2
+7 786 # d2:v2:lx:-log
+801 10 # d2:v2:lx:inv
+7 802 # d2:v2:lx
+7 786 # d2:v2:ly:-log
+804 10 # d2:v2:ly:inv
+7 805 # d2:v2:ly
+7 803 # d2:v2:sumlog:logx:-log
+807 10 # d2:v2:sumlog:logx:inv
+7 808 # d2:v2:sumlog:logx
+806 10 # d2:v2:sumlog:negy:exp
+7 810 # d2:v2:sumlog:negy
+811 10 # d2:v2:sumlog:exp(-y)
+809 812 # d2:v2:sumlog
+813 10 # d2:v2
+7 50 # d2:2Mu:lx:-log
+815 10 # d2:2Mu:lx:inv
+7 816 # d2:2Mu:lx
+7 739 # d2:2Mu:ly:-log
+818 10 # d2:2Mu:ly:inv
+7 819 # d2:2Mu:ly
+7 817 # d2:2Mu:sumlog:logx:-log
+821 10 # d2:2Mu:sumlog:logx:inv
+7 822 # d2:2Mu:sumlog:logx
+820 10 # d2:2Mu:sumlog:negy:exp
+7 824 # d2:2Mu:sumlog:negy
+825 10 # d2:2Mu:sumlog:exp(-y)
+823 826 # d2:2Mu:sumlog
+827 10 # d2:2Mu
+7 50 # d2:2Mv:lx:-log
+829 10 # d2:2Mv:lx:inv
+7 830 # d2:2Mv:lx
+7 786 # d2:2Mv:ly:-log
+832 10 # d2:2Mv:ly:inv
+7 833 # d2:2Mv:ly
+7 831 # d2:2Mv:sumlog:logx:-log
+835 10 # d2:2Mv:sumlog:logx:inv
+7 836 # d2:2Mv:sumlog:logx
+834 10 # d2:2Mv:sumlog:negy:exp
+7 838 # d2:2Mv:sumlog:negy
+839 10 # d2:2Mv:sumlog:exp(-y)
+837 840 # d2:2Mv:sumlog
+841 10 # d2:2Mv
+7 43 # d2:M2u:lx:-log
+843 10 # d2:M2u:lx:inv
+7 844 # d2:M2u:lx
+7 43 # d2:M2u:ly:-log
+846 10 # d2:M2u:ly:inv
+7 847 # d2:M2u:ly
+7 845 # d2:M2u:sumlog:logx:-log
+849 10 # d2:M2u:sumlog:logx:inv
+7 850 # d2:M2u:sumlog:logx
+848 10 # d2:M2u:sumlog:negy:exp
+7 852 # d2:M2u:sumlog:negy
+853 10 # d2:M2u:sumlog:exp(-y)
+851 854 # d2:M2u:sumlog
+855 10 # d2:M2u
+7 800 # d2:u2+M2:logx:-log
+857 10 # d2:u2+M2:logx:inv
+7 858 # d2:u2+M2:logx
+856 10 # d2:u2+M2:negy:exp
+7 860 # d2:u2+M2:negy
+861 10 # d2:u2+M2:exp(-y)
+859 862 # d2:u2+M2
+7 43 # d2:M2v:lx:-log
+864 10 # d2:M2v:lx:inv
+7 865 # d2:M2v:lx
+7 43 # d2:M2v:ly:-log
+867 10 # d2:M2v:ly:inv
+7 868 # d2:M2v:ly
+7 866 # d2:M2v:sumlog:logx:-log
+870 10 # d2:M2v:sumlog:logx:inv
+7 871 # d2:M2v:sumlog:logx
+869 10 # d2:M2v:sumlog:negy:exp
+7 873 # d2:M2v:sumlog:negy
+874 10 # d2:M2v:sumlog:exp(-y)
+872 875 # d2:M2v:sumlog
+876 10 # d2:M2v
+7 814 # d2:v2+M2:logx:-log
+878 10 # d2:v2+M2:logx:inv
+7 879 # d2:v2+M2:logx
+877 10 # d2:v2+M2:negy:exp
+7 881 # d2:v2+M2:negy
+882 10 # d2:v2+M2:exp(-y)
+880 883 # d2:v2+M2
+7 863 # d2:(u-M)^2:logx:-log
+885 10 # d2:(u-M)^2:logx:inv
+7 886 # d2:(u-M)^2:logx
+828 10 # d2:(u-M)^2:expy
+887 888 # d2:(u-M)^2
+7 884 # d2:(v-M)^2:logx:-log
+890 10 # d2:(v-M)^2:logx:inv
+7 891 # d2:(v-M)^2:logx
+842 10 # d2:(v-M)^2:expy
+892 893 # d2:(v-M)^2
+7 889 # d2:logx:-log
+895 10 # d2:logx:inv
+7 896 # d2:logx
+894 10 # d2:negy:exp
+7 898 # d2:negy
+899 10 # d2:exp(-y)
+897 900 # d2
+7 310 # const 64:logx:-log
+902 10 # const 64:logx:inv
+7 903 # const 64:logx
+310 10 # const 64:negy:exp
+7 905 # const 64:negy
+906 10 # const 64:exp(-y)
+904 907 # const 64
+7 193 # const 17:logx:-log
+909 10 # const 17:logx:inv
+7 910 # const 17:logx
+364 10 # const 17:negy:exp
+7 912 # const 17:negy
+913 10 # const 17:exp(-y)
+911 914 # const 17
+7 289 # const 33:logx:-log
+916 10 # const 33:logx:inv
+7 917 # const 33:logx
+915 10 # const 33:negy:exp
+7 919 # const 33:negy
+920 10 # const 33:exp(-y)
+918 921 # const 33
+7 310 # const 65:logx:-log
+923 10 # const 65:logx:inv
+7 924 # const 65:logx
+922 10 # const 65:negy:exp
+7 926 # const 65:negy
+927 10 # const 65:exp(-y)
+925 928 # const 65
+7 908 # const 129:logx:-log
+930 10 # const 129:logx:inv
+7 931 # const 129:logx
+929 10 # const 129:negy:exp
+7 933 # const 129:negy
+934 10 # const 129:exp(-y)
+932 935 # const 129
+7 936 # 129+d2:logx:-log
+937 10 # 129+d2:logx:inv
+7 938 # 129+d2:logx
+901 10 # 129+d2:negy:exp
+7 940 # 129+d2:negy
+941 10 # 129+d2:exp(-y)
+939 942 # 129+d2
+7 936 # 129/(129+d2):lx:-log
+944 10 # 129/(129+d2):lx:inv
+7 945 # 129/(129+d2):lx
+7 943 # 129/(129+d2):ly:-log
+947 10 # 129/(129+d2):ly:inv
+7 948 # 129/(129+d2):ly
+7 946 # 129/(129+d2):difflog:logx:-log
+950 10 # 129/(129+d2):difflog:logx:inv
+7 951 # 129/(129+d2):difflog:logx
+949 10 # 129/(129+d2):difflog:expy
+952 953 # 129/(129+d2):difflog
+954 10 # 129/(129+d2)
+7 127 # const 46:logx:-log
+956 10 # const 46:logx:inv
+7 957 # const 46:logx
+127 10 # const 46:negy:exp
+7 959 # const 46:negy
+960 10 # const 46:exp(-y)
+958 961 # const 46
+7 962 # const 93:logx:-log
+963 10 # const 93:logx:inv
+7 964 # const 93:logx
+134 10 # const 93:negy:exp
+7 966 # const 93:negy
+967 10 # const 93:exp(-y)
+965 968 # const 93
+7 969 # shade:lx:-log
+970 10 # shade:lx:inv
+7 971 # shade:lx
+7 955 # shade:ly:-log
+973 10 # shade:ly:inv
+7 974 # shade:ly
+7 972 # shade:sumlog:logx:-log
+976 10 # shade:sumlog:logx:inv
+7 977 # shade:sumlog:logx
+975 10 # shade:sumlog:negy:exp
+7 979 # shade:sumlog:negy
+980 10 # shade:sumlog:exp(-y)
+978 981 # shade:sumlog
+982 10 # shade
+7 36 # const 13:logx:-log
+984 10 # const 13:logx:inv
+7 985 # const 13:logx
+179 10 # const 13:negy:exp
+7 987 # const 13:negy
+988 10 # const 13:exp(-y)
+986 989 # const 13
+7 990 # const 27:logx:-log
+991 10 # const 27:logx:inv
+7 992 # const 27:logx
+186 10 # const 27:negy:exp
+7 994 # const 27:negy
+995 10 # const 27:exp(-y)
+993 996 # const 27
+7 186 # const 28:logx:-log
+998 10 # const 28:logx:inv
+7 999 # const 28:logx
+186 10 # const 28:negy:exp
+7 1001 # const 28:negy
+1002 10 # const 28:exp(-y)
+1000 1003 # const 28
+7 997 # const 55:logx:-log
+1005 10 # const 55:logx:inv
+7 1006 # const 55:logx
+1004 10 # const 55:negy:exp
+7 1008 # const 55:negy
+1009 10 # const 55:exp(-y)
+1007 1010 # const 55
+7 1004 # const 56:logx:-log
+1012 10 # const 56:logx:inv
+7 1013 # const 56:logx
+1004 10 # const 56:negy:exp
+7 1015 # const 56:negy
+1016 10 # const 56:exp(-y)
+1014 1017 # const 56
+7 1011 # const 111:logx:-log
+1019 10 # const 111:logx:inv
+7 1020 # const 111:logx
+1018 10 # const 111:negy:exp
+7 1022 # const 111:negy
+1023 10 # const 111:exp(-y)
+1021 1024 # const 111
+7 1018 # const 112:logx:-log
+1026 10 # const 112:logx:inv
+7 1027 # const 112:logx
+1018 10 # const 112:negy:exp
+7 1029 # const 112:negy
+1030 10 # const 112:exp(-y)
+1028 1031 # const 112
+7 1025 # const 223:logx:-log
+1033 10 # const 223:logx:inv
+7 1034 # const 223:logx
+1032 10 # const 223:negy:exp
+7 1036 # const 223:negy
+1037 10 # const 223:exp(-y)
+1035 1038 # const 223
+7 1032 # const 224:logx:-log
+1040 10 # const 224:logx:inv
+7 1041 # const 224:logx
+1032 10 # const 224:negy:exp
+7 1043 # const 224:negy
+1044 10 # const 224:exp(-y)
+1042 1045 # const 224
+7 1039 # const 447:logx:-log
+1047 10 # const 447:logx:inv
+7 1048 # const 447:logx
+1046 10 # const 447:negy:exp
+7 1050 # const 447:negy
+1051 10 # const 447:exp(-y)
+1049 1052 # const 447
+7 1053 # 223.5:lx:-log
+1054 10 # 223.5:lx:inv
+7 1055 # 223.5:lx
+7 18 # 223.5:ly:-log
+1057 10 # 223.5:ly:inv
+7 1058 # 223.5:ly
+7 1056 # 223.5:difflog:logx:-log
+1060 10 # 223.5:difflog:logx:inv
+7 1061 # 223.5:difflog:logx
+1059 10 # 223.5:difflog:expy
+1062 1063 # 223.5:difflog
+1064 10 # 223.5
+7 983 # pixel output byte:logx:-log
+1066 10 # pixel output byte:logx:inv
+7 1067 # pixel output byte:logx
+1065 10 # pixel output byte:expy
+1068 1069 # pixel output byte
+10 1070 # putc pixel
+7 10 # half:lx:-log
+1072 10 # half:lx:inv
+7 1073 # half:lx
+7 18 # half:ly:-log
+1075 10 # half:ly:inv
+7 1076 # half:ly
+7 1074 # half:difflog:logx:-log
+1078 10 # half:difflog:logx:inv
+7 1079 # half:difflog:logx
+1077 10 # half:difflog:expy
+1080 1081 # half:difflog
+1082 10 # half
+71 10 # not row end:exp
+5 1084 # not row end
+7 1085 # newline penalty:x2:logx:-log
+1086 10 # newline penalty:x2:logx:inv
+7 1087 # newline penalty:x2:logx
+1085 10 # newline penalty:x2:negy:exp
+7 1089 # newline penalty:x2:negy
+1090 10 # newline penalty:x2:exp(-y)
+1088 1091 # newline penalty:x2
+7 1092 # newline penalty:x4:logx:-log
+1093 10 # newline penalty:x4:logx:inv
+7 1094 # newline penalty:x4:logx
+1092 10 # newline penalty:x4:negy:exp
+7 1096 # newline penalty:x4:negy
+1097 10 # newline penalty:x4:exp(-y)
+1095 1098 # newline penalty:x4
+7 1099 # newline penalty:x8:logx:-log
+1100 10 # newline penalty:x8:logx:inv
+7 1101 # newline penalty:x8:logx
+1099 10 # newline penalty:x8:negy:exp
+7 1103 # newline penalty:x8:negy
+1104 10 # newline penalty:x8:exp(-y)
+1102 1105 # newline penalty:x8
+7 1106 # newline penalty:x16:logx:-log
+1107 10 # newline penalty:x16:logx:inv
+7 1108 # newline penalty:x16:logx
+1106 10 # newline penalty:x16:negy:exp
+7 1110 # newline penalty:x16:negy
+1111 10 # newline penalty:x16:exp(-y)
+1109 1112 # newline penalty:x16
+7 1113 # newline penalty:x32:logx:-log
+1114 10 # newline penalty:x32:logx:inv
+7 1115 # newline penalty:x32:logx
+1113 10 # newline penalty:x32:negy:exp
+7 1117 # newline penalty:x32:negy
+1118 10 # newline penalty:x32:exp(-y)
+1116 1119 # newline penalty:x32
+7 1120 # newline penalty:x64:logx:-log
+1121 10 # newline penalty:x64:logx:inv
+7 1122 # newline penalty:x64:logx
+1120 10 # newline penalty:x64:negy:exp
+7 1124 # newline penalty:x64:negy
+1125 10 # newline penalty:x64:exp(-y)
+1123 1126 # newline penalty:x64
+7 1127 # newline penalty:x128:logx:-log
+1128 10 # newline penalty:x128:logx:inv
+7 1129 # newline penalty:x128:logx
+1127 10 # newline penalty:x128:negy:exp
+7 1131 # newline penalty:x128:negy
+1132 10 # newline penalty:x128:exp(-y)
+1130 1133 # newline penalty:x128
+7 1134 # newline penalty:x256:logx:-log
+1135 10 # newline penalty:x256:logx:inv
+7 1136 # newline penalty:x256:logx
+1134 10 # newline penalty:x256:negy:exp
+7 1138 # newline penalty:x256:negy
+1139 10 # newline penalty:x256:exp(-y)
+1137 1140 # newline penalty:x256
+7 228 # const 61:logx:-log
+1142 10 # const 61:logx:inv
+7 1143 # const 61:logx
+296 10 # const 61:negy:exp
+7 1145 # const 61:negy
+1146 10 # const 61:exp(-y)
+1144 1147 # const 61
+7 1148 # const 123:logx:-log
+1149 10 # const 123:logx:inv
+7 1150 # const 123:logx
+303 10 # const 123:negy:exp
+7 1152 # const 123:negy
+1153 10 # const 123:exp(-y)
+1151 1154 # const 123
+7 303 # const 124:logx:-log
+1156 10 # const 124:logx:inv
+7 1157 # const 124:logx
+303 10 # const 124:negy:exp
+7 1159 # const 124:negy
+1160 10 # const 124:exp(-y)
+1158 1161 # const 124
+7 1155 # const 247:logx:-log
+1163 10 # const 247:logx:inv
+7 1164 # const 247:logx
+1162 10 # const 247:negy:exp
+7 1166 # const 247:negy
+1167 10 # const 247:exp(-y)
+1165 1168 # const 247
+7 1169 # newline 247+penalty:logx:-log
+1170 10 # newline 247+penalty:logx:inv
+7 1171 # newline 247+penalty:logx
+1141 10 # newline 247+penalty:negy:exp
+7 1173 # newline 247+penalty:negy
+1174 10 # newline 247+penalty:exp(-y)
+1172 1175 # newline 247+penalty
+7 1083 # conditional newline:logx:-log
+1177 10 # conditional newline:logx:inv
+7 1178 # conditional newline:logx
+1176 10 # conditional newline:expy
+1179 1180 # conditional newline
+10 1181 # putc newline iff row end
+7 3 # Kcond:logx:-log
+1183 10 # Kcond:logx:inv
+7 1184 # Kcond:logx
+4 10 # Kcond:negy:exp
+7 1186 # Kcond:negy
+1187 10 # Kcond:exp(-y)
+1185 1188 # Kcond
+1189 10 # exp Kcond
+92 10 # halt selector:e1
+1191 10 # halt selector:e2
+1192 1190 # halt selector
+1193 10 # overflow iff done
+1194 1194 # NaN iff done
+1195 1195 # halt
+1258 10 # X+1:ex
+7 1197 # X+1:-x
+1198 10 # X+1:e-x
+5 1199 # X+1
+7 71 # W*row_end:x2:logx:-log
+1201 10 # W*row_end:x2:logx:inv
+7 1202 # W*row_end:x2:logx
+71 10 # W*row_end:x2:negy:exp
+7 1204 # W*row_end:x2:negy
+1205 10 # W*row_end:x2:exp(-y)
+1203 1206 # W*row_end:x2
+7 1207 # W*row_end:x4:logx:-log
+1208 10 # W*row_end:x4:logx:inv
+7 1209 # W*row_end:x4:logx
+1207 10 # W*row_end:x4:negy:exp
+7 1211 # W*row_end:x4:negy
+1212 10 # W*row_end:x4:exp(-y)
+1210 1213 # W*row_end:x4
+7 1214 # W*row_end:x8:logx:-log
+1215 10 # W*row_end:x8:logx:inv
+7 1216 # W*row_end:x8:logx
+1214 10 # W*row_end:x8:negy:exp
+7 1218 # W*row_end:x8:negy
+1219 10 # W*row_end:x8:exp(-y)
+1217 1220 # W*row_end:x8
+7 1221 # W*row_end:x16:logx:-log
+1222 10 # W*row_end:x16:logx:inv
+7 1223 # W*row_end:x16:logx
+1221 10 # W*row_end:x16:negy:exp
+7 1225 # W*row_end:x16:negy
+1226 10 # W*row_end:x16:exp(-y)
+1224 1227 # W*row_end:x16
+7 1228 # W*row_end:x32:logx:-log
+1229 10 # W*row_end:x32:logx:inv
+7 1230 # W*row_end:x32:logx
+1228 10 # W*row_end:x32:negy:exp
+7 1232 # W*row_end:x32:negy
+1233 10 # W*row_end:x32:exp(-y)
+1231 1234 # W*row_end:x32
+7 1228 # W*row_end:acc5:logx:-log
+1236 10 # W*row_end:acc5:logx:inv
+7 1237 # W*row_end:acc5:logx
+1235 10 # W*row_end:acc5:negy:exp
+7 1239 # W*row_end:acc5:negy
+1240 10 # W*row_end:acc5:exp(-y)
+1238 1241 # W*row_end:acc5
+7 1200 # next X:logx:-log
+1243 10 # next X:logx:inv
+7 1244 # next X:logx
+1242 10 # next X:expy
+1245 1246 # next X
+7 1262 # next Y:logx:-log
+1248 10 # next Y:logx:inv
+7 1249 # next Y:logx
+71 10 # next Y:negy:exp
+7 1251 # next Y:negy
+1252 10 # next Y:exp(-y)
+1250 1253 # next Y
+7 1247 # state X:log:-log
+1255 10 # state X:log:inv
+7 1256 # state X:log
+1257 10 # state X
+7 1254 # state Y:log:-log
+1259 10 # state Y:log:inv
+7 1260 # state Y:log
+1261 10 # state Y
