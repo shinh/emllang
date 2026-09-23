@@ -25,7 +25,7 @@ At instruction `ip`, let `A=mem[a]` and `B=mem[b]` be the values read from the t
 * `A = NaN`: output `B` as a floating-point number; do not modify `mem[ip]`.
 * `B = NaN`: read a floating-point number into `B`, then continue with the ordinary operation.
 * `B = -inf`: read one byte into `B`, then continue with the ordinary operation.
-* `-256 <= B < 0`: output `B` as a byte; do not modify `mem[ip]`.
+* `-256 <= B < 0`: output `trunc(B) mod 256` as a byte; do not modify `mem[ip]`.
 * `B < -256`: do nothing.
 * Otherwise: `mem[ip] = exp(A) - log(B)`.
 
